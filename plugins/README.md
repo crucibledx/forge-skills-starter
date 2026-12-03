@@ -50,6 +50,12 @@ forge plugin validate plugins/code-review
 forge plugin validate plugins/env-guard
 ```
 
+Package tests live in a plugin's `tests/` folder, which Forge never delivers. Run them with Node.js (no dependencies):
+
+```bash
+node --test plugins/*/tests/*.test.cjs
+```
+
 ## Install in a project
 
 Add the plugins to the project's `.crucible/forge.config.yaml` and run `forge sync`. Point `url` at your fork:
