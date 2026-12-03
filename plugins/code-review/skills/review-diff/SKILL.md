@@ -7,8 +7,10 @@ description: Review the current branch's changes against their base for correctn
 
 1. Find the base. Use the branch the user names; otherwise run `git merge-base HEAD origin/main` (fall back to
    `origin/master` when `main` does not exist).
-2. Collect the change with `git diff --stat <base>...HEAD`, then the full `git diff <base>...HEAD`. Add uncommitted
-   work with `git diff HEAD` when the user asks for it.
+2. Collect the change with `git diff --stat <base>...HEAD`, then the full `git diff <base>...HEAD`. When the user
+   asks to include uncommitted work, also collect `git diff HEAD` (staged and unstaged edits to tracked files) and
+   `git ls-files --others --exclude-standard` (new files git does not track yet). Read each untracked file in full
+   and review it as an addition. Every file from these lists is in scope, including the list you hand to a subagent.
 3. If the `diff-reviewer` subagent is available, hand it the base, the file list and the user's focus, and wait for
    its findings. Otherwise review the diff yourself.
 4. Check every changed file against [the checklist](references/checklist.md). Read surrounding code before you
