@@ -1,10 +1,10 @@
 <div align="center">
 
-# AI Resources Lifecycle Platform
+# Forge Skills Starter
 
 **Design, develop, test, and deliver AI agent skills, rules, and workflows — in one place.**
 
-[![Version](https://img.shields.io/badge/version-0.7.1-%23e84d00)](https://github.com/crucibledx/forge-skills-starter/releases)
+[![Version](https://img.shields.io/badge/version-0.7.1-%23e84d00)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-%23a0aec0)](LICENSE)
 [![Forge CLI](https://img.shields.io/badge/delivered_by-Forge_CLI-%23ffa940)](https://github.com/crucibledx/forge-cli)
 
@@ -121,7 +121,7 @@ Example resources to use, extend, or replace:
 | `code-review` | Review skill, read-only reviewer subagent, and a review rule               |
 | `env-guard`   | Hook that blocks agent edits to `.env` files, and an environment-file rule |
 
-Plugins install as versioned packages in Claude Code and Droid. See [`plugins/`](plugins/README.md).
+Plugins install as versioned packages in Claude Code and Droid. They need Forge's `plugins:` support, which is on Forge `main` and not yet released (Forge v0.7.0 does not have it). See [`plugins/`](plugins/README.md).
 
 ## Delivering to Team Repos
 
@@ -166,7 +166,7 @@ backend/      # Backend team — /review-api, /database-migration, api-conventio
 infra/        # Infra team — /review-terraform, /incident-runbook, terraform-conventions
 ```
 
-Each team folder contains a full canonical layout (`skills/`, `rules/`, `workflows/`). With Forge, each team points their source at the repo with a `subdirectory` filter — or uses `include`/`exclude` globs for fine-grained control.
+Each team folder contains a full canonical layout (`skills/`, `rules/`, `workflows/`). With Forge, each team points its source at its own folder with `path` (for example `path: frontend`). To take a single folder such as `frontend/skills`, add `map: skills` so its files land back under `skills/`. `include`/`exclude` globs give finer control.
 
 > **See the full example:** [`example/monorepo` branch](https://github.com/crucibledx/forge-skills-starter/tree/example/monorepo)
 
