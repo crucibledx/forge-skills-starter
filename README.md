@@ -65,6 +65,7 @@ Put a file in the right place — the platform discovers it. No config, no regis
 | Skill    | `skills/<name>/SKILL.md`             | `/create-resource`, `/test-resource` |
 | Rule     | `rules/<name>.md`                    | `/create-resource`, Forge CLI        |
 | Workflow | `workflows/<name>.md`                | `/create-resource`, Forge CLI        |
+| Plugin   | `plugins/<name>/plugin.json`         | Forge CLI (`plugins:` config)        |
 | Specimen | orphan branch `specimen/<lang>/<fw>` | `/test-resource`                     |
 
 > **Deep dive:** [Platform Design](docs/platform-design.md)
@@ -115,6 +116,13 @@ Example resources to use, extend, or replace:
 | `documentation-standards` | Documentation quality requirements    |
 | `document-project`        | Workflow: end-to-end documentation    |
 
+| Plugins       | Description                                                                |
+|---------------|----------------------------------------------------------------------------|
+| `code-review` | Review skill, read-only reviewer subagent, and a review rule               |
+| `env-guard`   | Hook that blocks agent edits to `.env` files, and an environment-file rule |
+
+Plugins install as versioned packages in Claude Code and Droid. See [`plugins/`](plugins/README.md).
+
 ## Delivering to Team Repos
 
 The platform builds resources. How you deliver them is flexible:
@@ -138,13 +146,14 @@ The platform builds resources. How you deliver them is flexible:
 ├── skills/              # AI skills         ← delivered to team repos
 ├── rules/               # Context rules     ← delivered to team repos
 ├── workflows/           # Workflows         ← delivered to team repos
+├── plugins/             # Plugin packages   ← installed through Forge `plugins:`
 │
 ├── docs/                # Platform docs & design artifacts
 ├── scripts/             # Test automation
 └── .claude/skills/      # Meta-skills that power the lifecycle
 ```
 
-**Shared** (`skills/`, `rules/`, `workflows/`) → delivered to your team's repos. **Platform** (everything else) → stays here, powers the lifecycle.
+**Shared** (`skills/`, `rules/`, `workflows/`, `plugins/`) → delivered to your team's repos. **Platform** (everything else) → stays here, powers the lifecycle.
 
 ## Multi-Team / Monorepo Setup
 

@@ -26,7 +26,8 @@ python3 scripts/list_specimens.py
 ```
 
 - `skills/`, `rules/` and `workflows/` ship to consumer repos through `forge sync`. A change there is a change for
-  every team that syncs this repo.
+  every team that syncs this repo. Packages in `plugins/` ship to projects that list them under `plugins:`; each
+  must pass `forge plugin validate` (see [`plugins/README.md`](plugins/README.md)).
 - `.claude/skills/` holds this repo's own meta-skills (`/create-resource` and the phase skills). Do not change them
   unless the task asks for it.
 - Every skill folder has both `SKILL.md` and `README.md`; keep them in step.
