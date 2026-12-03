@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "code-review",
+  "version": "0.1.0",
+  "description": "Review the current branch's diff with a checklist, a read-only reviewer subagent and an always-on review rule",
+  "license": "MIT",
+  "keywords": ["review", "example"],
+  "extensions": {
+    "dev.crucibledx.forge": {
+      "harnesses": ["claude-code", "droid"]
+    }
+  }
+}

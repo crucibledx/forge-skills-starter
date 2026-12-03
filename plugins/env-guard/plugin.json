@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "env-guard",
+  "version": "0.1.0",
+  "description": "Stop the agent from editing .env files and remind it how to handle environment files",
+  "license": "MIT",
+  "keywords": ["hooks", "secrets", "example"],
+  "extensions": {
+    "dev.crucibledx.forge": {
+      "harnesses": ["claude-code", "droid"]
+    }
+  }
+}

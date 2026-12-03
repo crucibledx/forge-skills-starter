@@ -99,6 +99,7 @@ forge-skills-starter/
 ├── skills/                     # Skill definitions (SKILL.md + README.md)
 ├── rules/                      # Shared context rules
 ├── workflows/                  # Shared workflows
+├── plugins/                    # Plugin packages (Agent Plugins layout)
 ├── docs/                       # Design docs & guides
 │   ├── meta-resources/         # Orchestrator architecture
 │   ├── how-to-*.md             # Guides
@@ -189,6 +190,7 @@ forge sync
 | `skills/`         | Yes                        | Shared skill definitions      |
 | `rules/`          | Yes                        | Shared context rules          |
 | `workflows/`      | Yes                        | Shared workflows              |
+| `plugins/`        | Via `plugins:` config      | Plugin packages               |
 | `.claude/skills/` | No (with canonical layout) | Platform meta-skills          |
 | `docs/`           | No                         | Design docs, guides, diagrams |
 | `scripts/`        | No                         | Test automation               |
